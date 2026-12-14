@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Canvas Hotel</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #222;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            background: #1e293b;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 10px;
+        }
+
+        main {
+            padding: 25px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>The Canvas Hotel</h1>
+    <p>Hotel Management System</p>
+</header>
+
+<nav>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/rooms">Rooms</a>
+    <a href="/bookings">Bookings</a>
+    <a href="/expenses">Expenses</a>
+    <a href="/reports">Reports</a>
+</nav>
+
+<main>
+    <h2>Welcome to The Canvas</h2>
+    <p>Manage your hotel operations in one place.</p>
+</main>
+
+<footer>
+    © 2026 The Canvas Hotel | Powered by DataPilot Solutions
+</footer>
+
+</body>
+</html>
