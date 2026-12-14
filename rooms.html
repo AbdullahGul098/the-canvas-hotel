@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Rooms{% endblock %}{% block content %}
+<h2 class="fw-bold mb-3">Room Management</h2><div class="card p-3 mb-4"><h5>Add a room</h5>
+<form method="post" class="row g-2"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="col-md-3"><input class="form-control" name="room_number" placeholder="Room number" required></div>
+<div class="col-md-4"><input class="form-control" name="room_type" placeholder="Room type" required></div>
+<div class="col-md-3"><input class="form-control" type="number" min="0" step=".01" name="rate" placeholder="Rate per night (Rs.)" required></div>
+<div class="col-md-2"><button class="btn btn-primary w-100">Add room</button></div></form></div>
+<div class="card p-3"><div class="table-responsive"><table class="table"><thead><tr><th>Room</th><th>Type</th><th>Rate/night</th><th></th></tr></thead><tbody>
+{% for r in rooms %}<tr><td>{{r.room_number}}</td><td>{{r.room_type}}</td><td>{{r.rate|money}}</td><td><form method="post" action="{{url_for('delete_room',room_id=r.id)}}"><input type="hidden" name="csrf_token" value="{{csrf_token()}}"><button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr>{% else %}<tr><td colspan="4">No rooms added yet.</td></tr>{% endfor %}
+</tbody></table></div></div>{% endblock %}

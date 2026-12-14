@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Bookings{% endblock %}{% block content %}
+<h2 class="fw-bold mb-3">Bookings & Reservations</h2><div class="card p-3 mb-4"><h5>New booking</h5>
+{% if rooms %}<form method="post" class="row g-2"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="col-md-4"><input class="form-control" name="guest_name" placeholder="Guest name" required></div>
+<div class="col-md-3"><input class="form-control" name="phone" placeholder="Phone"></div>
+<div class="col-md-5"><select class="form-select" name="room_id" required>{% for r in rooms %}<option value="{{r.id}}">Room {{r.room_number}} — {{r.room_type}}</option>{% endfor %}</select></div>
+<div class="col-md-3"><label class="form-label">Check-in</label><input class="form-control" type="date" name="check_in" required></div>
+<div class="col-md-3"><label class="form-label">Check-out</label><input class="form-control" type="date" name="check_out" required></div>
+<div class="col-md-3"><label class="form-label">Total amount (Rs.)</label><input class="form-control" type="number" min="0" step=".01" name="total_amount" required></div>
+<div class="col-md-3"><label class="form-label">Initial payment (Rs.)</label><input class="form-control" type="number" min="0" step=".01" name="amount_paid" value="0"></div>
+<div class="col-12"><button class="btn btn-primary">Save booking</button></div></form>{% else %}<p class="mb-0">Add rooms first to create bookings.</p>{% endif %}</div>
+<div class="card p-3"><h5>Booking register</h5><div class="table-responsive"><table class="table"><thead><tr><th>Guest</th><th>Room</th><th>Stay</th><th>Total</th><th>Paid</th><th>Balance</th><th>Add payment</th></tr></thead><tbody>
+{% for b in bookings %}<tr><td>{{b.guest_name}}<div class="small text-secondary">{{b.phone}}</div></td><td>{{b.room.room_number}}</td><td>{{b.check_in}} → {{b.check_out}}</td><td>{{b.total_amount|money}}</td><td>{{b.amount_paid|money}}</td><td>{{(b.total_amount-b.amount_paid)|money}}</td><td><form class="d-flex gap-1" method="post" action="{{url_for('add_payment',booking_id=b.id)}}"><input type="hidden" name="csrf_token" value="{{csrf_token()}}"><input class="form-control form-control-sm" style="width:100px" type="number" min=".01" step=".01" name="amount" placeholder="Rs." required><button class="btn btn-sm btn-outline-primary">Add</button></form></td></tr>{% else %}<tr><td colspan="7">No bookings yet.</td></tr>{% endfor %}
+</tbody></table></div></div>{% endblock %}

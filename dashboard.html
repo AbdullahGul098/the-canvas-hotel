@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Overview{% endblock %}{% block content %}
+<h2 class="fw-bold">Hotel Overview</h2><p class="text-secondary">Welcome back, {{ current_user.username }}.</p>
+<div class="row g-3 mb-4">
+{% for label,value in [('Total Rooms',rooms),('Bookings',bookings),('Payments Received',revenue|money),('Total Expenses',expenses|money),('Net Cash Position',profit|money)] %}
+<div class="col-6 col-lg"><div class="card p-3 h-100"><div class="text-secondary small">{{label}}</div><div class="fs-4 fw-bold mt-2">{{value}}</div></div></div>
+{% endfor %}</div>
+<div class="card p-3"><h5>Recent bookings</h5><div class="table-responsive"><table class="table"><thead><tr><th>Guest</th><th>Room</th><th>Check-in</th><th>Check-out</th><th>Paid</th></tr></thead><tbody>
+{% for b in recent %}<tr><td>{{b.guest_name}}</td><td>{{b.room.room_number}}</td><td>{{b.check_in}}</td><td>{{b.check_out}}</td><td>{{b.amount_paid|money}}</td></tr>{% else %}<tr><td colspan="5" class="text-secondary">No bookings entered yet.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}
