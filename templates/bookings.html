@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>The Canvas - Bookings</title>
+</head>
+<body>
+
+    <h1>The Canvas Hotel</h1>
+    <h2>Booking Management</h2>
+
+    <form method="POST">
+
+        <label>Guest Name</label>
+        <input type="text" name="guest_name" placeholder="Guest Name" required>
+
+        <label>Phone Number</label>
+        <input type="text" name="phone" placeholder="Phone Number">
+
+        <label>Room</label>
+        <select name="room_id" required>
+            {% for room in rooms %}
+                <option value="{{ room.id }}">{{ room.name }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Check-in</label>
+        <input type="date" name="check_in" required>
+
+        <label>Check-out</label>
+        <input type="date" name="check_out" required>
+
+        <label>Total Amount</label>
+        <input type="number" name="total_amount" required>
+
+        <button type="submit">Add Booking</button>
+
+    </form>
+
+    <h2>All Bookings</h2>
+
+    {% for booking in bookings %}
+        <p>
+            {{ booking.guest_name }}
+            - {{ booking.check_in }}
+            - {{ booking.check_out }}
+        </p>
+    {% endfor %}
+
+    <a href="/dashboard">Back to Dashboard</a>
+
+</body>
+</html>
